@@ -28,6 +28,14 @@ const initialSauces = [
     heatLevel: 5,
     description: 'Pepper X based sauce with extreme heat',
     rating: 0
+  },
+  {
+    id: '4',
+    name: 'Crema Macha',
+    brand: 'Savir Foods',
+    heatLevel: 1,
+    description: 'Austin-based Savir Foods continues their plant-based focus with Crema Macha, a vegan aioli-style dipping sauce. Made with avocado oil, Peruvian limo and amarillo chiles, garlic, and toasted sesame seeds, this nutty, savory crema is endlessly dippable - a must for tacos, fries, and sandwiches.',
+    rating: 0
   }
 ];
 
