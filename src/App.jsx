@@ -65,7 +65,7 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>🌶️ Hot Sauce Rater</h1>
+        <h1>🌶️ saucetown</h1>
         <p>Rate and track your favorite hot sauces</p>
       </header>
 
