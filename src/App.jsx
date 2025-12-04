@@ -28,6 +28,14 @@ const initialSauces = [
     heatLevel: 5,
     description: 'Pepper X based sauce with extreme heat',
     rating: 0
+  },
+  {
+    id: '4',
+    name: 'Cholula Original',
+    brand: 'Cholula',
+    heatLevel: 2,
+    description: 'A flavorful blend of Arbol and Piquin peppers with spices',
+    rating: 0
   }
 ];
 
