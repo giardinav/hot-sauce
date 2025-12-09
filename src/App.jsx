@@ -28,6 +28,14 @@ const initialSauces = [
     heatLevel: 5,
     description: 'Pepper X based sauce with extreme heat',
     rating: 0
+  },
+  {
+    id: '4',
+    name: 'Habanero',
+    brand: 'El Yucateco',
+    heatLevel: 4,
+    description: 'Classic habanero sauce with a vibrant, fiery flavor',
+    rating: 0
   }
 ];
 
