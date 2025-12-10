@@ -28,6 +28,14 @@ const initialSauces = [
     heatLevel: 5,
     description: 'Pepper X based sauce with extreme heat',
     rating: 0
+  },
+  {
+    id: '4',
+    name: 'Apple',
+    brand: 'Apple',
+    heatLevel: 1,
+    description: 'A sweet and tangy apple-based hot sauce',
+    rating: 0
   }
 ];
 
