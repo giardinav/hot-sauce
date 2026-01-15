@@ -36,6 +36,14 @@ const initialSauces = [
     heatLevel: 1,
     description: 'A sweet and tangy apple-based hot sauce',
     rating: 0
+  },
+  {
+    id: '5',
+    name: 'Tabasco Habanero',
+    brand: 'Tabasco',
+    heatLevel: 3,
+    description: 'A fruity, Jamaican-style blend with Habanero peppers',
+    rating: 0
   }
 ];
 
