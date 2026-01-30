@@ -1,60 +1,81 @@
-import { useState } from 'react';
-import { useLocalStorage } from './hooks/useLocalStorage';
+import { useState, useEffect } from 'react';
 import { HotSauce } from './components/HotSauce';
 import { AddHotSauce } from './components/AddHotSauce';
 import './App.css';
 
-const initialSauces = [
-  {
-    id: '1',
-    name: 'Sriracha',
-    brand: 'Huy Fong Foods',
-    heatLevel: 2,
-    description: 'Classic garlic chili sauce with a balanced heat',
-    rating: 0
-  },
-  {
-    id: '2',
-    name: 'Tabasco Original',
-    brand: 'Tabasco',
-    heatLevel: 2,
-    description: 'Tangy vinegar-based sauce with cayenne peppers',
-    rating: 0
-  },
-  {
-    id: '3',
-    name: 'The Last Dab',
-    brand: 'Hot Ones',
-    heatLevel: 5,
-    description: 'Pepper X based sauce with extreme heat',
-    rating: 0
-  },
-  {
-    id: '4',
-    name: 'Apple',
-    brand: 'Apple',
-    heatLevel: 1,
-    description: 'A sweet and tangy apple-based hot sauce',
-    rating: 0
-  }
-];
-
 function App() {
-  const [sauces, setSauces] = useLocalStorage('hotSauces', initialSauces);
+  const [sauces, setSauces] = useState([]);
   const [sortBy, setSortBy] = useState('name');
 
-  const handleRatingChange = (id, newRating) => {
-    setSauces(sauces.map(sauce =>
+  useEffect(() => {
+    fetch('/api/sauces')
+      .then(res => res.json())
+      .then(data => setSauces(data))
+      .catch(err => console.error('Error fetching sauces:', err));
+  }, []);
+
+  const handleRatingChange = async (id, newRating) => {
+    // Optimistic update
+    const oldSauces = [...sauces];
+    const updatedSauces = sauces.map(sauce =>
       sauce.id === id ? { ...sauce, rating: newRating } : sauce
-    ));
+    );
+    setSauces(updatedSauces);
+
+    try {
+      const res = await fetch(`/api/sauces/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ rating: newRating }),
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to update rating');
+      }
+    } catch (err) {
+      console.error(err);
+      setSauces(oldSauces); // Revert on error
+    }
   };
 
-  const handleAddSauce = (newSauce) => {
-    setSauces([...sauces, newSauce]);
+  const handleAddSauce = async (newSauce) => {
+    try {
+      const res = await fetch('/api/sauces', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(newSauce),
+      });
+
+      if (res.ok) {
+        const savedSauce = await res.json();
+        setSauces([...sauces, savedSauce]);
+      }
+    } catch (err) {
+      console.error('Error adding sauce:', err);
+    }
   };
 
-  const handleDeleteSauce = (id) => {
+  const handleDeleteSauce = async (id) => {
+    // Optimistic update
+    const oldSauces = [...sauces];
     setSauces(sauces.filter(sauce => sauce.id !== id));
+
+    try {
+      const res = await fetch(`/api/sauces/${id}`, {
+        method: 'DELETE',
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to delete sauce');
+      }
+    } catch (err) {
+      console.error(err);
+      setSauces(oldSauces); // Revert on error
+    }
   };
 
   const sortedSauces = [...sauces].sort((a, b) => {
